@@ -51,18 +51,18 @@ async function goInstall(source: string): Promise<boolean> {
 async function goVersionOrLater(version: string): Promise<boolean> {
   try {
     return compareVersions(version, await getGoVersion()) < 0
-  } catch(err) {
+  } catch (err) {
     // mute
   }
 
-  return false
+  return true
 }
 
 async function getGoVersion() {
   try {
     const [, out] = await runBin('go', ['version'])
     return out.trim().match(/^go version go(\S+) .*$/)[1]
-  } catch(err) {
+  } catch (err) {
     // mute
   }
   return ''
