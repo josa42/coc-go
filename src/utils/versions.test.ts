@@ -14,14 +14,30 @@ describe('isValidVersion()', () => {
     assert.ok(isValidVersion('0.0.1'))
     assert.ok(isValidVersion('0.0.0'))
     assert.ok(isValidVersion('v0.0.0'))
+    assert.ok(isValidVersion('1.1'))
+    assert.ok(isValidVersion('1.27rc1'))
+    assert.ok(isValidVersion('1.27rc2'))
+    assert.ok(isValidVersion('1.27beta1'))
+    assert.ok(isValidVersion('1.27.4-custom'))
+    // nodwarf5 is the build metadata
+    assert.ok(isValidVersion('1.27.4-X:nodwarf5'))
   })
 
   it('should recognise invalid versions', () => {
+    assert.ok(!isValidVersion(''))
     assert.ok(!isValidVersion('v 1.0.0'))
     assert.ok(!isValidVersion('1'))
-    assert.ok(isValidVersion('1.1'))
+    assert.ok(!isValidVersion('1.2.3.4'))
+    // must have a digit after rc and beta
+    assert.ok(!isValidVersion('1.27rc'))
+    assert.ok(!isValidVersion('1.27beta'))
+    // rc and beta versions are associated with minor releases
+    assert.ok(!isValidVersion('1.27.4rc1'))
+    assert.ok(!isValidVersion('1.27.4+build'))
+    assert.ok(!isValidVersion('1..0'))
+    assert.ok(!isValidVersion('v'))
+    assert.ok(!isValidVersion('1.0.0-'))
   })
-
 })
 
 describe("parseVersion()", () => {
